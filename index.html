@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La tablette : outil de transformation pédagogique</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+        
+        .intro {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .intro h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .tools-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .tool-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .tool-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .tool-card h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+        
+        .level-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-left: 8px solid;
+            transition: transform 0.3s ease;
+        }
+        
+        .level-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .level-1 { border-left-color: #10b981; }
+        .level-2 { border-left-color: #f59e0b; }
+        .level-3 { border-left-color: #3b82f6; }
+        .level-4 { border-left-color: #8b5cf6; }
+        .level-5 { border-left-color: #ef4444; }
+        
+        .level-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 20px;
+        }
+        
+        .level-icon {
+            font-size: 3em;
+        }
+        
+        .level-title h2 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        
+        .level-subtitle {
+            color: #666;
+            font-style: italic;
+        }
+        
+        .level-content {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .section {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .section h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+        
+        .objectives {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .objective-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .objective-icon {
+            font-size: 1.5em;
+        }
+        
+        .steps {
+            counter-reset: step;
+        }
+        
+        .step {
+            counter-increment: step;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            position: relative;
+            padding-left: 50px;
+        }
+        
+        .step::before {
+            content: counter(step);
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .plus-values {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .plus-value {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .variants {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .variant-card {
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 2px dashed #667eea;
+        }
+        
+        .variant-card strong {
+            color: #764ba2;
+        }
+        
+        .comparison-table {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .stars {
+            color: #f59e0b;
+            font-size: 1.2em;
+        }
+        
+        .cta-section {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-top: 50px;
+        }
+        
+        .cta-section h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .cta-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .cta-card {
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-card h3 {
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .level-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 La tablette : outil de transformation pédagogique</h1>
+            <p>Du simple au complexe • Pearltrees • LearningApps • La Digitale</p>
+        </header>
+
+        <div class="intro">
+            <h2>L'essentiel : acquérir des connaissances ET des compétences</h2>
+            <p style="font-size: 1.15em; margin-bottom: 25px;">L'objectif premier reste l'acquisition de <strong>connaissances disciplinaires</strong> (savoirs du cours) et de <strong>compétences transférables</strong> que les élèves mobiliseront tout au long de leur vie.</p>
+            
+            <div style="background: #f0f4ff; padding: 25px; border-radius: 15px; margin: 20px 0;">
+                <h3 style="color: #667eea; margin-bottom: 15px;">🎯 Les compétences annexes essentielles à développer :</h3>
+                <ul style="padding-left: 40px; font-size: 1.1em; line-height: 1.8;">
+                    <li><strong>Autonomie</strong> : planifier, persévérer, s'autoévaluer</li>
+                    <li><strong>Collaboration et coopération</strong> : travailler ensemble, s'entraider, négocier</li>
+                    <li><strong>Esprit critique</strong> : analyser, comparer, vérifier les sources, argumenter</li>
+                    <li><strong>Capacité d'expression</strong> : orale et écrite, défendre ses idées</li>
+                    <li><strong>Gestion de projet</strong> : suivre un plan, respecter des échéances, surmonter les obstacles</li>
+                </ul>
+            </div>
+            
+            <h2 style="margin-top: 30px;">Pourquoi les tablettes ?</h2>
+            <p>Pas pour <strong>remplacer</strong> le papier ou le tableau, mais pour <strong>transformer</strong> les pratiques et développer ces compétences :</p>
+            <ul style="margin-top: 20px; padding-left: 40px; font-size: 1.1em;">
+                <li><strong>Apprendre autrement</strong> : exploration active vs réception passive</li>
+                <li><strong>Feedback immédiat</strong> : autocorrection, parcours personnalisés</li>
+                <li><strong>Productions collectives</strong> : partage instantané, visibilité du travail de tous</li>
+                <li><strong>Mobilisation par le jeu</strong> : ludification, défis, progression visible</li>
+            </ul>
+        </div>
+
+        <div class="tools-section">
+            <div class="tool-card">
+                <div class="tool-icon">🌳</div>
+                <h3>Pearltrees</h3>
+                <p><strong>Rôle :</strong> Structuration et conservation</p>
+                <p>Collections de ressources, arborescence de parcours, dépôt des productions finales</p>
+            </div>
+            
+            <div class="tool-card">
+                <div class="tool-icon">🎮</div>
+                <h3>LearningApps</h3>
+                <p><strong>Rôle :</strong> Entraînement et ludification</p>
+                <p>Exercices interactifs variés, feedback immédiat, création par les élèves</p>
+            </div>
+            
+            <div class="tool-card">
+                <div class="tool-icon">📋</div>
+                <h3>Digipad</h3>
+                <p><strong>Rôle :</strong> Collaboration temps réel</p>
+                <p>Murs collaboratifs, dépôt de productions, galeries commentées</p>
+            </div>
+            
+            <div class="tool-card">
+                <div class="tool-icon">💡</div>
+                <h3>Digistorm</h3>
+                <p><strong>Rôle :</strong> Interaction instantanée</p>
+                <p><strong>Mode remue-méninges :</strong> Brainstorming collectif anonyme</p>
+                <p><strong>Mode quiz :</strong> Évaluation formative (tester l'acquisition des connaissances), votes et sondages</p>
+            </div>
+        </div>
+
+        <!-- Niveau 1 -->
+        <div class="level-card level-1">
+            <div class="level-header">
+                <div class="level-icon">🟢</div>
+                <div class="level-title">
+                    <h2>Niveau 1 : Le Parcours Découverte "Balises"</h2>
+                    <p class="level-subtitle">Transformer la consultation passive en exploration active</p>
+                </div>
+            </div>
+            
+            <div class="level-content">
+                <div class="section">
+                    <h4>📱 Dispositif</h4>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Pearltrees</strong> : Collection accessible en ligne (lien partagé)</li>
+                        <li><strong>LearningApps</strong> : 5-8 QR codes imprimés dispersés dans la salle</li>
+                        <li>Feuille de route papier pour noter les découvertes</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h4>🎯 Déroulement</h4>
+                    <div class="steps">
+                        <div class="step">Les QR codes LearningApps sont dispersés dans la salle (affichés, cachés, en hauteur...)</div>
+                        <div class="step">Les élèves se déplacent pour les découvrir et les scanner avec leur tablette</div>
+                        <div class="step">Chaque QR code mène vers un exercice différent à réaliser</div>
+                        <div class="step">Validation → noter sur la feuille de route : balise n° + mot-clé révélé</div>
+                        <div class="step">Mise en commun collective : reconstitution du parcours complet</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>🎓 Objectifs pédagogiques</h4>
+                    <div class="objectives">
+                        <div class="objective-item">
+                            <span class="objective-icon">🚶</span>
+                            <strong>Mobilité</strong> : Se déplacer, chercher activement
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🎯</span>
+                            <strong>Autonomie</strong> : Gérer son parcours
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🤝</span>
+                            <strong>Coopération</strong> : S'entraider pour localiser
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🎮</span>
+                            <strong>Ludification</strong> : Chasse au trésor motivante
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>✅ Plus-values</h4>
+                    <div class="plus-values">
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Feedback immédiat</strong> via LearningApps (autocorrection)</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Différenciation naturelle</strong> : chacun son rythme</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Ancrage mémoriel</strong> par le mouvement (mémoire kinesthésique)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>💡 Variantes d'enrichissement</h4>
+                    <div class="variants">
+                        <div class="variant-card">
+                            <strong>Version "Ordre mystère"</strong> : Les mots-clés collectés forment une phrase finale à reconstituer
+                        </div>
+                        <div class="variant-card">
+                            <strong>Version "Équipes"</strong> : Groupes avec couleurs, compétition amicale chronométrée
+                        </div>
+                        <div class="variant-card">
+                            <strong>Version "Tutorat"</strong> : Les premiers arrivés deviennent experts et aident les autres
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Niveau 2 -->
+        <div class="level-card level-2">
+            <div class="level-header">
+                <div class="level-icon">🟡</div>
+                <div class="level-title">
+                    <h2>Niveau 2 : Le Mur de Confrontation</h2>
+                    <p class="level-subtitle">Construire collectivement le savoir par la confrontation des approches</p>
+                </div>
+            </div>
+            
+            <div class="level-content">
+                <div class="section">
+                    <h4>📱 Dispositif</h4>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Digipad</strong> : Mur collaboratif pour collecte</li>
+                        <li><strong>Digistorm</strong> (mode quiz) : Votes et classements</li>
+                        <li><strong>Pearltrees</strong> : Collection documentaire préparée</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h4>🎯 Déroulement</h4>
+                    <div class="steps">
+                        <div class="step">Exploration de la collection Pearltrees par groupe</div>
+                        <div class="step">Production d'une synthèse (texte + image/schéma photographié)</div>
+                        <div class="step">Publication sur le Digipad commun (1 post par groupe)</div>
+                        <div class="step">Phase consultation : découverte des productions des autres</div>
+                        <div class="step">Vote Digistorm : "Quelle production est la plus claire/complète ?"</div>
+                        <div class="step">Débat oral guidé par les résultats du vote</div>
+                        <div class="step">Quiz Digistorm de validation des connaissances acquises (évaluation formative)</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>🎓 Objectifs pédagogiques</h4>
+                    <div class="objectives">
+                        <div class="objective-item">
+                            <span class="objective-icon">🔍</span>
+                            <strong>Esprit critique</strong> : Analyser et comparer
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🤝</span>
+                            <strong>Coopération</strong> : Négocier en groupe
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">💬</span>
+                            <strong>Argumentation</strong> : Défendre sa position
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🌐</span>
+                            <strong>Culture numérique</strong> : Publier de façon responsable
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>✅ Plus-values</h4>
+                    <div class="plus-values">
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Trace collective</strong> consultable après la séance</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Valorisation</strong> : même les erreurs nourrissent le débat</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Anonymat du vote</strong> libère les élèves timides</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>💡 Variantes d'enrichissement</h4>
+                    <div class="variants">
+                        <div class="variant-card">
+                            <strong>Version "Galerie commentée"</strong> : Chaque groupe commente 2 autres productions
+                        </div>
+                        <div class="variant-card">
+                            <strong>Version "Évolution"</strong> : Modifier son post initial suite aux retours
+                        </div>
+                        <div class="variant-card">
+                            <strong>Version "Double vote"</strong> : Coup de cœur + Plus utile pour réviser
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Niveau 3 -->
+        <div class="level-card level-3">
+            <div class="level-header">
+                <div class="level-icon">🔵</div>
+                <div class="level-title">
+                    <h2>Niveau 2+ : L'Enquête Collaborative</h2>
+                    <p class="level-subtitle">Développer la littératie numérique et l'esprit critique face aux sources</p>
+                </div>
+            </div>
+            
+            <div class="level-content">
+                <div class="section">
+                    <h4>📱 Dispositif</h4>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Pearltrees</strong> : Collection "Sources à vérifier" (fiables et douteuses mélangées)</li>
+                        <li><strong>Digipad</strong> : Tableau 2 colonnes "Fiable" / "Douteux"</li>
+                        <li><strong>LearningApps</strong> : Quiz final de validation</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h4>🎯 Déroulement</h4>
+                    <div class="steps">
+                        <div class="step">Lancement d'une question problème (ex : info climatique fiable ?)</div>
+                        <div class="step">Exploration de la collection Pearltrees, analyse de chaque source</div>
+                        <div class="step">Dépôt sur Digipad : source + justification (auteur, date, indices)</div>
+                        <div class="step">Confrontation collective : argumentation des choix</div>
+                        <div class="step">Révélation par l'enseignant + explicitation des critères</div>
+                        <div class="step">Exercice LearningApps individuel : nouvelles sources à classer</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>🎓 Objectifs pédagogiques</h4>
+                    <div class="objectives">
+                        <div class="objective-item">
+                            <span class="objective-icon">🔍</span>
+                            <strong>Esprit critique</strong> : Identifier les biais
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🎯</span>
+                            <strong>Autonomie</strong> : Réflexes d'analyse
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🤝</span>
+                            <strong>Coopération</strong> : Argumenter en groupe
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🛡️</span>
+                            <strong>Citoyenneté</strong> : Lutter contre la désinformation
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>✅ Plus-values</h4>
+                    <div class="plus-values">
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Compétence du 21ᵉ siècle</strong> essentielle et transversale</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Émancipation</strong> face à la surinformation</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Méthode réutilisable</strong> dans toutes les disciplines</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Niveau 4 -->
+        <div class="level-card level-2">
+            <div class="level-header">
+                <div class="level-icon">🟠</div>
+                <div class="level-title">
+                    <h2>Niveau 3 : La Quête d'Autonomie</h2>
+                    <p class="level-subtitle">Plan de travail gamifié pour gérer l'hétérogénéité</p>
+                </div>
+            </div>
+            
+            <div class="level-content">
+                <div class="section">
+                    <h4>📱 Dispositif</h4>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Pearltrees</strong> : Arborescence 3 niveaux (Découverte / Entraînement / Expert)</li>
+                        <li><strong>LearningApps</strong> : Exercices variés intégrés dans chaque perle</li>
+                        <li><strong>Digistorm</strong> (mode quiz) : Diagnostic initial et validation de niveau</li>
+                        <li><strong>Digipad</strong> : Tableau de bord en mode modération (suivi enseignant)</li>
+                        <li>Feuille de route papier (contrat personnel)</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h4>🎯 Déroulement</h4>
+                    <div class="steps">
+                        <div class="step">Diagnostic initial via quiz LearningApps → identification du niveau</div>
+                        <div class="step">L'élève choisit son parcours dans l'arborescence Pearltrees</div>
+                        <div class="step">Chaque perle = ressource + exercice LearningApps</div>
+                        <div class="step">Validation : score minimum (80%) → code secret révélé</div>
+                        <div class="step">Dépôt du badge sur Digipad (prénom + niveau atteint)</div>
+                        <div class="step">L'enseignant circule, aide individuellement, suit sur Digipad</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>🎓 Objectifs pédagogiques</h4>
+                    <div class="objectives">
+                        <div class="objective-item">
+                            <span class="objective-icon">🎯</span>
+                            <strong>Autonomie</strong> : Planifier, persévérer
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🔄</span>
+                            <strong>Droit à l'erreur</strong> : Recommencer jusqu'à réussir
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🧠</span>
+                            <strong>Métacognition</strong> : Identifier ses forces/faiblesses
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🎮</span>
+                            <strong>Ludification</strong> : Progression visible motivante
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>✅ Plus-values</h4>
+                    <div class="plus-values">
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Changement de posture</strong> : enseignant accompagnateur</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Défis bonus</strong> pour les élèves rapides</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Progression discrète</strong> : le mode modération du Digipad protège l'intimité des résultats (pas d'exposition publique)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Niveau 5 -->
+        <div class="level-card level-4">
+            <div class="level-header">
+                <div class="level-icon">🟣</div>
+                <div class="level-title">
+                    <h2>Niveau 3+ : Le Studio de Révision</h2>
+                    <p class="level-subtitle">Transformer la révision passive en création active</p>
+                </div>
+            </div>
+            
+            <div class="level-content">
+                <div class="section">
+                    <h4>📱 Dispositif</h4>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>LearningApps</strong> : Outil de création par les élèves</li>
+                        <li><strong>Pearltrees</strong> : Collection "Boîte à outils révisions"</li>
+                        <li><strong>Digistorm</strong> (mode quiz) : Test collectif des créations</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h4>🎯 Déroulement</h4>
+                    <div class="steps">
+                        <div class="step">Commande : "Créez l'exercice de révision idéal sur la notion X"</div>
+                        <div class="step">Chaque binôme crée un exercice LearningApps (format libre)</div>
+                        <div class="step">Publication dans la collection Pearltrees commune</div>
+                        <div class="step">Phase test croisé : faire 3 exercices créés par d'autres</div>
+                        <div class="step">Session Digistorm : quiz collectif d'évaluation formative sur les notions du chapitre</div>
+                        <div class="step">Collection accessible pour révisions à domicile</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>🎓 Objectifs pédagogiques</h4>
+                    <div class="objectives">
+                        <div class="objective-item">
+                            <span class="objective-icon">🧠</span>
+                            <strong>Métacognition</strong> : Identifier l'essentiel
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🎨</span>
+                            <strong>Créativité</strong> : Varier les formats
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🎯</span>
+                            <strong>Autonomie</strong> : Choisir ses outils de révision
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🤝</span>
+                            <strong>Coopération</strong> : Bénéficier du travail collectif
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>✅ Plus-values</h4>
+                    <div class="plus-values">
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Révisions engageantes</strong> créées par les pairs (langage adapté)</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Diagnostic des incompréhensions</strong> via les exercices créés</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Banque évolutive</strong> réutilisable les années suivantes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Niveau 6 -->
+        <div class="level-card level-5">
+            <div class="level-header">
+                <div class="level-icon">🔴</div>
+                <div class="level-title">
+                    <h2>Niveau 4 : Le Défi "Créateur de Savoir"</h2>
+                    <p class="level-subtitle">Atteindre le sommet de Bloom : créer pour transmettre</p>
+                </div>
+            </div>
+            
+            <div class="level-content">
+                <div class="section">
+                    <h4>📱 Dispositif</h4>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Pearltrees</strong> : Collection finale pour publication</li>
+                        <li><strong>Digipad</strong> : Espace de travail collaboratif (brouillons, storyboard)</li>
+                        <li><strong>LearningApps</strong> : Exercice intégré à la production</li>
+                        <li><strong>Digistorm</strong> : Brainstorming initial + évaluation par pairs</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h4>🎯 Déroulement (projet sur 5-6 séances)</h4>
+                    <div class="steps">
+                        <div class="step"><strong>Idéation (15 min)</strong> : Digistorm remue-méninges "Quelle ressource manque ?"</div>
+                        <div class="step"><strong>Recherche (1 séance)</strong> : Exploration Pearltrees documentaire + notes sur Digipad</div>
+                        <div class="step"><strong>Conception (1 séance)</strong> : Storyboard sur Digipad (plan, rôles : chercheur, rédacteur, illustrateur)</div>
+                        <div class="step"><strong>Production (2 séances)</strong> : Création perle enrichie + exercice LearningApps associé</div>
+                        <div class="step"><strong>Publication</strong> : Intégration dans la collection Pearltrees de classe</div>
+                        <div class="step"><strong>Évaluation par les pairs</strong> : Digistorm vote sur les productions (critères : clarté, utilité, originalité)</div>
+                        <div class="step"><strong>Évaluation formative</strong> : Digistorm quiz pour valider l'acquisition des connaissances du projet</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>🎓 Objectifs pédagogiques</h4>
+                    <div class="objectives">
+                        <div class="objective-item">
+                            <span class="objective-icon">🔍</span>
+                            <strong>Esprit critique</strong> : Sélectionner, hiérarchiser
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🤝</span>
+                            <strong>Coopération complexe</strong> : Répartir les tâches
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🎨</span>
+                            <strong>Créativité</strong> : Vulgariser, scénariser
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🎯</span>
+                            <strong>Autonomie maximale</strong> : Gérer un projet long
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>✅ Plus-values</h4>
+                    <div class="plus-values">
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Fierté et accomplissement</strong> : œuvre consultable par tous</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Banque de ressources vivante</strong> utilisable les années suivantes</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Compétences professionnelles</strong> : travail en mode projet</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>💡 Variantes d'enrichissement</h4>
+                    <div class="variants">
+                        <div class="variant-card">
+                            <strong>Version "Capsule temporelle"</strong> : Les 3ᵉ créent pour les 6ᵉ
+                        </div>
+                        <div class="variant-card">
+                            <strong>Version "Jury externe"</strong> : Autre classe ou parents votent via Digistorm
+                        </div>
+                        <div class="variant-card">
+                            <strong>Version "Itération"</strong> : Amélioration v2.0 après retours
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Niveau 7 -->
+        <div class="level-card level-5">
+            <div class="level-header">
+                <div class="level-icon">🔴+</div>
+                <div class="level-title">
+                    <h2>Niveau 5 : Le Laboratoire Citoyen</h2>
+                    <p class="level-subtitle">Projet d'impact local - Complexité maximale</p>
+                </div>
+            </div>
+            
+            <div class="level-content">
+                <div class="section">
+                    <h4>📱 Dispositif</h4>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Pearltrees</strong> : Hub central (ressources + terrain + productions)</li>
+                        <li><strong>Digipad</strong> : 4 colonnes (Recherches / Données terrain / Analyses / Propositions)</li>
+                        <li><strong>Digistorm</strong> : Brainstorming collectif à chaque étape</li>
+                        <li><strong>LearningApps</strong> : Quiz de sensibilisation pour diffusion externe</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h4>🎯 Déroulement (projet sur 10-12 séances + hors classe)</h4>
+                    <div class="steps">
+                        <div class="step"><strong>Identification</strong> : Digistorm "Quels problèmes locaux ?" (environnement, solidarité...)</div>
+                        <div class="step"><strong>Documentation</strong> : Exploration Pearltrees thématique + ajout de perles par les élèves</div>
+                        <div class="step"><strong>Enquête terrain</strong> : Micro-interviews filmées, photos → dépôt sur Digipad</div>
+                        <div class="step"><strong>Analyse</strong> : Synthèse collective sur Digipad (graphiques, constats)</div>
+                        <div class="step"><strong>Propositions</strong> : Digistorm remue-méninges "Quelles actions réalistes ?"</div>
+                        <div class="step"><strong>Sensibilisation</strong> : Création quiz LearningApps grand public</div>
+                        <div class="step"><strong>Restitution</strong> : Présentation devant partenaires + diffusion du quiz</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>🎓 Objectifs pédagogiques</h4>
+                    <div class="objectives">
+                        <div class="objective-item">
+                            <span class="objective-icon">🏛️</span>
+                            <strong>Citoyenneté active</strong> : Agir sur son environnement
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🔍</span>
+                            <strong>Esprit critique</strong> : Croiser sources multiples
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🤝</span>
+                            <strong>Coopération étendue</strong> : Partenaires extérieurs
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">💬</span>
+                            <strong>Compétences orales</strong> : Convaincre des décideurs
+                        </div>
+                        <div class="objective-item">
+                            <span class="objective-icon">🎯</span>
+                            <strong>Autonomie totale</strong> : Piloter un projet long
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h4>✅ Plus-values</h4>
+                    <div class="plus-values">
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Sens profond</strong> : utilité sociale reconnue</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Confiance en soi</strong> : légitimité face à des adultes référents</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Préparation supérieur/pro</strong> : gestion projet complexe</span>
+                        </div>
+                        <div class="plus-value">
+                            <span>✅</span>
+                            <span><strong>Impact réel</strong> possible sur l'environnement local</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tableau comparatif -->
+        <div class="comparison-table">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #667eea;">📊 Tableau de progression des niveaux</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Niveau</th>
+                        <th>Autonomie</th>
+                        <th>Coopération</th>
+                        <th>Esprit critique</th>
+                        <th>Mobilité</th>
+                        <th>Complexité</th>
+                        <th>Durée</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>🟢 Balises</strong></td>
+                        <td class="stars">⭐⭐</td>
+                        <td class="stars">⭐⭐</td>
+                        <td class="stars">⭐</td>
+                        <td class="stars">⭐⭐⭐</td>
+                        <td class="stars">⭐</td>
+                        <td>1h</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🟡 Mur</strong></td>
+                        <td class="stars">⭐⭐</td>
+                        <td class="stars">⭐⭐⭐</td>
+                        <td class="stars">⭐⭐⭐</td>
+                        <td class="stars">⭐</td>
+                        <td class="stars">⭐⭐</td>
+                        <td>1-2h</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🔵 Enquête</strong></td>
+                        <td class="stars">⭐⭐⭐</td>
+                        <td class="stars">⭐⭐⭐</td>
+                        <td class="stars">⭐⭐⭐⭐⭐</td>
+                        <td class="stars">⭐</td>
+                        <td class="stars">⭐⭐</td>
+                        <td>2h</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🟠 Quête</strong></td>
+                        <td class="stars">⭐⭐⭐⭐⭐</td>
+                        <td class="stars">⭐⭐</td>
+                        <td class="stars">⭐⭐</td>
+                        <td class="stars">⭐</td>
+                        <td class="stars">⭐⭐</td>
+                        <td>3-4h</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🟣 Studio</strong></td>
+                        <td class="stars">⭐⭐⭐</td>
+                        <td class="stars">⭐⭐⭐</td>
+                        <td class="stars">⭐⭐⭐</td>
+                        <td class="stars">⭐</td>
+                        <td class="stars">⭐⭐⭐</td>
+                        <td>2h</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🔴 Créateur</strong></td>
+                        <td class="stars">⭐⭐⭐⭐</td>
+                        <td class="stars">⭐⭐⭐⭐⭐</td>
+                        <td class="stars">⭐⭐⭐⭐</td>
+                        <td class="stars">⭐</td>
+                        <td class="stars">⭐⭐⭐</td>
+                        <td>5-6h</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🔴+ Labo</strong></td>
+                        <td class="stars">⭐⭐⭐⭐⭐</td>
+                        <td class="stars">⭐⭐⭐⭐⭐</td>
+                        <td class="stars">⭐⭐⭐⭐⭐</td>
+                        <td class="stars">⭐⭐⭐</td>
+                        <td class="stars">⭐⭐⭐</td>
+                        <td>10-12h</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section CTA -->
+        <div class="cta-section">
+            <h2>💡 Par où commencer ?</h2>
+            <p style="font-size: 1.2em; margin: 20px 0;">Quelques conseils pour démarrer sereinement</p>
+            
+            <div class="cta-cards">
+                <div class="cta-card">
+                    <h3>✅ Commencez petit</h3>
+                    <p>1 activité Niveau 1 par trimestre suffit pour débuter</p>
+                </div>
+                
+                <div class="cta-card">
+                    <h3>🎯 La pédagogie d'abord</h3>
+                    <p>La tablette n'est qu'un outil au service de l'apprentissage actif</p>
+                </div>
+                
+                <div class="cta-card">
+                    <h3>📝 Le papier reste</h3>
+                    <p>Tablette et papier se complètent, ils ne s'opposent pas</p>
+                </div>
+                
+                <div class="cta-card">
+                    <h3>🤝 Testez entre collègues</h3>
+                    <p>Expérimentez les outils avant de les utiliser en classe</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>📱 Formation Tablettes en classe • Pearltrees • LearningApps • La Digitale</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Du simple au complexe • Apprendre autrement</p>
+        </footer>
+    </div>
+</body>
+</html>
